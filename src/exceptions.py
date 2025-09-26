@@ -20,3 +20,11 @@ class InvalidRefreshToken(Exception):
 
 class OperationForYourself(Exception):
     pass
+
+
+class CategoryDoesNotExist(Exception):
+    pass
+
+
+class PostNotFound(Exception):
+    pass

@@ -1,4 +1,9 @@
-from src.exceptions import EmailHasAlreadyTaken, WrongCredentials, InvalidRefreshToken, OperationForYourself
+from src.exceptions import (
+    EmailHasAlreadyTaken,
+    WrongCredentials,
+    InvalidRefreshToken,
+    OperationForYourself,
+)
 from src.schemas.payload_schemas import PayloadSchema
 from src.schemas.user_schemas import UserAuthSchema
 from src.services.auth_service import AuthService
@@ -54,7 +59,9 @@ class UserService:
         )
         return new_access_token
 
-    async def change_user_role(self, payload: PayloadSchema, user_id: int, admin_flag: bool) -> None:
+    async def change_user_role(
+        self, payload: PayloadSchema, user_id: int, admin_flag: bool
+    ) -> None:
         if payload.user_id == user_id:
             raise OperationForYourself
         await self.uow.user_repository.change_user_role(user_id, admin_flag)

@@ -10,15 +10,15 @@ class Post(Base):
     __tablename__ = "post"
     __table_args__ = {"comment": "Посты"}
 
-    id: Mapped[int] = mapped_column(
-        BigInteger, primary_key=True, comment="Уникальный идентификатор поста"
+    slug: Mapped[str] = mapped_column(
+        String(64), primary_key=True, comment="Уникальный идентификатор поста"
     )
-    name: Mapped[str] = mapped_column(
+    title: Mapped[str] = mapped_column(
         String(64), nullable=False, comment="Заголовок поста"
     )
     description: Mapped[str] = mapped_column(Text, nullable=False, comment="Тело поста")
-    category_id: Mapped[int] = mapped_column(
-        ForeignKey("category.id"), comment="Идентификатор категории для поста"
+    category_slug: Mapped[str] = mapped_column(
+        ForeignKey("category.slug"), comment="Идентификатор категории для поста"
     )
 
 
@@ -26,8 +26,8 @@ class Category(Base):
     __tablename__ = "category"
     __table_args__ = {"comment": "Категории постов"}
 
-    id: Mapped[int] = mapped_column(
-        BigInteger, primary_key=True, comment="Уникальный идентификатор категории"
+    slug: Mapped[str] = mapped_column(
+        String(128), primary_key=True, comment="Уникальный идентификатор категории"
     )
     name: Mapped[str] = mapped_column(
         String(128), nullable=False, comment="Заголовок категории"

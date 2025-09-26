@@ -1,5 +1,5 @@
 from fastapi import Depends
-from passlib.context import CryptContext
+from passlib.context import CryptContext  # type: ignore
 
 from src.services.auth_service import AuthService
 from src.services.category_service import CategoryService

@@ -23,3 +23,12 @@ def auth_admin_wrapper(
     if payload["type"] != "admin":
         raise HTTPException(status_code=403, detail="Forbidden")
     return PayloadSchema.model_validate(payload)
+
+
+def auth_any_wrapper(
+    auth: HTTPAuthorizationCredentials = Security(security),
+) -> PayloadSchema:
+    payload = AuthService.decode_access_token(auth.credentials)
+    if payload["type"] not in ["user", "admin"]:
+        raise HTTPException(status_code=403, detail="Forbidden")
+    return PayloadSchema.model_validate(payload)
