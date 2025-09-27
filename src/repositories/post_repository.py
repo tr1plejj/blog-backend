@@ -38,3 +38,8 @@ class PostRepository:
     async def check_if_exists(self, slug: str) -> bool:
         query = select(Post.slug).filter_by(slug=slug)
         return bool(await self.session.execute(query))
+
+    async def get_posts_by_category(self, category_slug: str) -> ScalarResult[Post]:
+        query = select(Post).filter_by(category_slug=category_slug)
+        posts = await self.session.execute(query)
+        return posts.scalars()

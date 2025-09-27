@@ -60,3 +60,9 @@ class PostService:
             raise PostNotFound
         await self.uow.post_repository.delete_post(slug)
         await self.uow.commit()
+
+    async def get_posts_by_category(self, category_slug: str) -> list[PostSchema]:
+        if not self.uow.category_repository.check_if_exists(category_slug):
+            raise CategoryDoesNotExist
+        posts = await self.uow.post_repository.get_posts_by_category(category_slug)
+        return [PostSchema.model_validate(post) for post in posts]

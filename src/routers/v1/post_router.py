@@ -2,7 +2,7 @@ from typing import Annotated
 
 from fastapi import APIRouter, Body, Depends, HTTPException, Path
 
-from src.auth import auth_admin_wrapper, auth_any_wrapper
+from src.auth import auth_admin_wrapper
 from src.exceptions import CategoryDoesNotExist, PostNotFound
 from src.factories import get_post_service
 from src.schemas.payload_schemas import PayloadSchema
@@ -19,7 +19,6 @@ router = APIRouter(prefix="/posts", tags=["posts"])
 
 @router.get("", response_model=list[PostSchema])
 async def get_posts(
-    payload: Annotated[PayloadSchema, Depends(auth_any_wrapper)],
     post_service: Annotated[PostService, Depends(get_post_service)],
 ):
     return await post_service.get_all_posts()
@@ -40,7 +39,6 @@ async def create_post(
 
 @router.get("/{slug}", response_model=DetailedPostSchema)
 async def get_post_by_slug(
-    payload: Annotated[PayloadSchema, Depends(auth_any_wrapper)],
     slug: Annotated[str, Path()],
     post_service: Annotated[PostService, Depends(get_post_service)],
 ):
