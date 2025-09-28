@@ -110,7 +110,7 @@ class PostService:
         :param slug: Unique identifier of the post to delete.
         :raises PostNotFound: If no post with the given slug exists.
         """
-        if not self.uow.post_repository.check_if_exists(slug):
+        if not await self.uow.post_repository.check_if_exists(slug):
             raise PostNotFound
         await self.uow.post_repository.delete_post(slug)
         await self.uow.commit()
@@ -123,7 +123,7 @@ class PostService:
         :return: A list of post schema objects for the given category.
         :raises CategoryDoesNotExist: If the category does not exist.
         """
-        if not self.uow.category_repository.check_if_exists(category_slug):
+        if not await self.uow.category_repository.check_if_exists(category_slug):
             raise CategoryDoesNotExist
         posts = await self.uow.post_repository.get_posts_by_category(category_slug)
         return [PostSchema.model_validate(post) for post in posts]

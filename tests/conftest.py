@@ -4,29 +4,17 @@ from unittest.mock import AsyncMock
 
 import pytest
 from fastapi import FastAPI
+from httpx import AsyncClient, ASGITransport
 from sqlalchemy.ext.asyncio import (
     AsyncEngine,
     create_async_engine,
     AsyncSession,
     async_sessionmaker,
 )
-from starlette.testclient import TestClient
 from testcontainers.postgres import PostgresContainer
 
 from src.infrastructure.database.models import Base
 from src.schemas.payload_schemas import PayloadSchema
-
-
-@pytest.fixture
-def app() -> FastAPI:
-    from src.main import app
-
-    return app
-
-
-@pytest.fixture
-def client(app: FastAPI) -> TestClient:
-    return TestClient(app)
 
 
 @pytest.fixture(scope="session")
@@ -89,6 +77,8 @@ async def mock_uow(mocker):
     class FakeUnitOfWork:
         def __init__(self, session_factory: Callable):
             self.session_factory = session_factory
+            self.commit = AsyncMock()
+            self.rollback = AsyncMock()
 
         async def __aenter__(self):
             self.session = self.session_factory()

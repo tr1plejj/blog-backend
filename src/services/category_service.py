@@ -59,7 +59,7 @@ class CategoryService:
         :return: Updated category as a schema object.
         :raises CategoryDoesNotExist: If the category with the given slug does not exist.
         """
-        if not self.uow.category_repository.check_if_exists(slug):
+        if not await self.uow.category_repository.check_if_exists(slug):
             raise CategoryDoesNotExist
         category_dict = category_data.model_dump(exclude_unset=True)
         updated_category = await self.uow.category_repository.update_category(
@@ -76,7 +76,7 @@ class CategoryService:
         :param slug: Unique identifier of the category to delete.
         :raises CategoryDoesNotExist: If the category with the given slug does not exist.
         """
-        if not self.uow.category_repository.check_if_exists(slug):
+        if not await self.uow.category_repository.check_if_exists(slug):
             raise CategoryDoesNotExist
         await self.uow.category_repository.delete_category(slug)
         await self.uow.commit()
