@@ -1,19 +1,19 @@
-from pydantic import BaseModel
+from src.schemas.base import BaseSanitizeModel
 
 
-class CreatePostSchema(BaseModel):
+class CreatePostSchema(BaseSanitizeModel):
     title: str
     description: str
     category_slug: str
 
 
-class UpdatePostSchema(BaseModel):
+class UpdatePostSchema(BaseSanitizeModel):
     title: str | None = None
     description: str | None = None
     category_slug: str | None = None
 
 
-class PostSchema(BaseModel):
+class PostSchema(BaseSanitizeModel):
     title: str
     slug: str
     category_slug: str

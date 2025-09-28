@@ -1,7 +1,9 @@
-from pydantic import BaseModel, EmailStr
+from pydantic import EmailStr
+
+from src.schemas.base import BaseSanitizeModel
 
 
-class UserSchema(BaseModel):
+class UserSchema(BaseSanitizeModel):
     user_id: int
     email: EmailStr
     type: str
@@ -10,6 +12,6 @@ class UserSchema(BaseModel):
         from_attributes = True
 
 
-class UserAuthSchema(BaseModel):
+class UserAuthSchema(BaseSanitizeModel):
     email: EmailStr
     password: str

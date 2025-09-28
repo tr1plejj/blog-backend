@@ -1,15 +1,15 @@
-from pydantic import BaseModel
+from src.schemas.base import BaseSanitizeModel
 
 
-class CreateCategorySchema(BaseModel):
+class CreateCategorySchema(BaseSanitizeModel):
     name: str
 
 
-class UpdateCategorySchema(BaseModel):
+class UpdateCategorySchema(BaseSanitizeModel):
     name: str | None = None
 
 
-class CategorySchema(BaseModel):
+class CategorySchema(BaseSanitizeModel):
     slug: str
     name: str
 
