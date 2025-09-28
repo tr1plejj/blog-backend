@@ -22,7 +22,7 @@ async def get_user_me(payload: Annotated[PayloadSchema, Depends(auth_any_wrapper
     return UserSchema.model_validate(payload)
 
 
-@router.post("/change_role/{user_id}")
+@router.patch("/change_role/{user_id}")
 async def change_user_role(
     payload: Annotated[PayloadSchema, Depends(auth_admin_wrapper)],
     user_id: Annotated[int, Path()],
