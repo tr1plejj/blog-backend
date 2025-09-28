@@ -43,7 +43,9 @@ async def test_create_category_success(category_service, mock_uow):
     assert result.slug == "technology"
     assert result.name == "Technology"
     mock_uow.category_repository.check_if_exists.assert_called_once_with("technology")
-    mock_uow.category_repository.create_category.assert_called_once_with("Technology", "technology")
+    mock_uow.category_repository.create_category.assert_called_once_with(
+        "Technology", "technology"
+    )
     mock_uow.commit.assert_called_once()
 
 

@@ -93,8 +93,11 @@ class PostService:
         """
         if not await self.uow.post_repository.check_if_exists(slug):
             raise PostNotFound
-        if not await self.uow.category_repository.check_if_exists(
+        if (
             post_data.category_slug
+            and not await self.uow.category_repository.check_if_exists(
+                post_data.category_slug
+            )
         ):
             raise CategoryDoesNotExist
         post_dict = post_data.model_dump(exclude_unset=True)

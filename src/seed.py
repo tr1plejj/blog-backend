@@ -1,3 +1,5 @@
+# type: ignore
+
 import asyncio
 
 from passlib.context import CryptContext

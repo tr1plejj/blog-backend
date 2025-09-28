@@ -1,5 +1,4 @@
 import pytest
-from unittest.mock import AsyncMock
 
 from src.exceptions import CategoryDoesNotExist, PostNotFound, PostAlreadyExists
 from src.infrastructure.database.models import Post
@@ -40,9 +39,7 @@ async def test_create_post_success(post_service, mock_uow):
     mock_uow.post_repository.check_if_exists.return_value = False
 
     post_data = CreatePostSchema(
-        title="New Post",
-        description="New description",
-        category_slug="tech"
+        title="New Post", description="New description", category_slug="tech"
     )
 
     result = await post_service.create_post(post_data)
@@ -61,9 +58,7 @@ async def test_create_post_category_not_found(post_service, mock_uow):
     mock_uow.category_repository.check_if_exists.return_value = False
 
     post_data = CreatePostSchema(
-        title="New Post",
-        description="New description",
-        category_slug="non-existent"
+        title="New Post", description="New description", category_slug="non-existent"
     )
 
     with pytest.raises(CategoryDoesNotExist):
@@ -80,9 +75,7 @@ async def test_create_post_already_exists(post_service, mock_uow):
     mock_uow.post_repository.check_if_exists.return_value = True
 
     post_data = CreatePostSchema(
-        title="Existing Post",
-        description="Existing description",
-        category_slug="tech"
+        title="Existing Post", description="Existing description", category_slug="tech"
     )
 
     with pytest.raises(PostAlreadyExists):
@@ -99,7 +92,7 @@ async def test_get_post_by_slug_success(post_service, mock_uow):
         slug="test-post",
         title="Test Post",
         description="Test description",
-        category_slug="tech"
+        category_slug="tech",
     )
     mock_uow.post_repository.get_post.return_value = mock_post
 
@@ -128,13 +121,12 @@ async def test_update_post_success(post_service, mock_uow):
         slug="test-post",
         title="Updated Title",
         description="Updated description",
-        category_slug="tech"
+        category_slug="tech",
     )
     mock_uow.post_repository.update_post.return_value = updated_post
 
     post_data = UpdatePostSchema(
-        title="Updated Title",
-        description="Updated description"
+        title="Updated Title", description="Updated description"
     )
 
     result = await post_service.update_post("test-post", post_data)
@@ -142,7 +134,6 @@ async def test_update_post_success(post_service, mock_uow):
     assert result.title == "Updated Title"
     assert result.description == "Updated description"
     mock_uow.post_repository.check_if_exists.assert_called_once_with("test-post")
-    mock_uow.category_repository.check_if_exists.assert_called_once_with(None)
     mock_uow.post_repository.update_post.assert_called_once()
     mock_uow.commit.assert_called_once()
 

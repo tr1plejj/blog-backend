@@ -3,8 +3,6 @@ from typing import Generator, AsyncGenerator, Callable
 from unittest.mock import AsyncMock
 
 import pytest
-from fastapi import FastAPI
-from httpx import AsyncClient, ASGITransport
 from sqlalchemy.ext.asyncio import (
     AsyncEngine,
     create_async_engine,

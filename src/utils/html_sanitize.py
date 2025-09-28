@@ -1,4 +1,4 @@
-import bleach
+import bleach  # type: ignore
 
 ALLOWED_TAGS = {
     "p",
