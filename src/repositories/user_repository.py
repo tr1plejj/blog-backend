@@ -1,5 +1,4 @@
-from sqlalchemy import select, update
-from sqlalchemy.dialects.mysql import insert
+from sqlalchemy import select, update, insert
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from src.infrastructure.database.models import User

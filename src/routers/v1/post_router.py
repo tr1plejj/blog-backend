@@ -3,7 +3,7 @@ from typing import Annotated
 from fastapi import APIRouter, Body, Depends, HTTPException, Path
 
 from src.auth import auth_admin_wrapper
-from src.exceptions import CategoryDoesNotExist, PostNotFound
+from src.exceptions import CategoryDoesNotExist, PostNotFound, PostAlreadyExists
 from src.factories import get_post_service
 from src.schemas.payload_schemas import PayloadSchema
 from src.schemas.post_schema import (
@@ -48,6 +48,10 @@ async def create_post(
         return post
     except CategoryDoesNotExist:
         raise HTTPException(status_code=404, detail="Category not found")
+    except PostAlreadyExists:
+        raise HTTPException(
+            status_code=403, detail="Post with this slug already exists"
+        )
 
 
 @router.get("/{slug}", response_model=DetailedPostSchema)

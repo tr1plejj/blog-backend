@@ -10,7 +10,6 @@ python = "^3.12"
 alembic = "^1.16.5"
 sqlalchemy = "^2.0.43"
 pyjwt = "^2.10.1"
-pytest = "^8.4.2"
 cryptography = "^46.0.1"
 passlib = "1.7.4"
 bcrypt = "4.0.1"
@@ -24,6 +23,9 @@ asyncpg = "^0.30.0"
 email-validator = "^2.3.0"
 python-slugify = "^8.0.4"
 bleach = "^6.2.0"
+pytest = "8.3.4"
+pytest-asyncio = "0.24.0"
+testcontainers = "4.9.2"
 
 
 [build-system]

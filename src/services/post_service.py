@@ -1,6 +1,6 @@
 from slugify import slugify
 
-from src.exceptions import CategoryDoesNotExist, PostNotFound
+from src.exceptions import CategoryDoesNotExist, PostNotFound, PostAlreadyExists
 from src.schemas.post_schema import (
     CreatePostSchema,
     PostSchema,
@@ -38,6 +38,8 @@ class PostService:
         ):
             raise CategoryDoesNotExist
         slug = slugify(post_data.title)
+        if await self.uow.post_repository.check_if_exists(slug):
+            raise PostAlreadyExists
         await self.uow.post_repository.create_post(
             slug=slug,
             title=post_data.title,

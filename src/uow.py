@@ -49,7 +49,7 @@ class UnitOfWork(AbstractUnitOfWork):
         try:
             await self.session.commit()
         except Exception:
-            pass
+            await self.rollback()
 
     async def rollback(self):
         await self.session.rollback()

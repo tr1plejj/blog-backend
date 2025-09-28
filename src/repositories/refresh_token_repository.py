@@ -43,7 +43,8 @@ class RefreshTokenRepository:
         :return: True or False.
         """
         query = select(RefreshToken.id).filter_by(user_id=user_id)
-        return bool(await self.session.execute(query))
+        result = await self.session.execute(query)
+        return bool(result.scalar())
 
     async def update_token_for_user(self, user_id: int, refresh_token: str) -> None:
         """

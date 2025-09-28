@@ -1,6 +1,6 @@
 from slugify import slugify
 
-from src.exceptions import CategoryDoesNotExist
+from src.exceptions import CategoryDoesNotExist, CategoryAlreadyExists
 from src.schemas.category_schema import (
     CreateCategorySchema,
     CategorySchema,
@@ -33,6 +33,8 @@ class CategoryService:
         :return: Created category as a schema object.
         """
         slug = slugify(category_data.name)
+        if await self.uow.category_repository.check_if_exists(slug):
+            raise CategoryAlreadyExists
         await self.uow.category_repository.create_category(category_data.name, slug)
         await self.uow.commit()
         return CategorySchema(slug=slug, name=category_data.name)

@@ -28,3 +28,11 @@ class CategoryDoesNotExist(Exception):
 
 class PostNotFound(Exception):
     pass
+
+
+class PostAlreadyExists(Exception):
+    pass
+
+
+class CategoryAlreadyExists(Exception):
+    pass
