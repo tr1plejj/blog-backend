@@ -18,7 +18,8 @@ class Post(Base):
     )
     description: Mapped[str] = mapped_column(Text, nullable=False, comment="Тело поста")
     category_slug: Mapped[str] = mapped_column(
-        ForeignKey("category.slug"), comment="Идентификатор категории для поста"
+        ForeignKey("category.slug", ondelete="CASCADE"),
+        comment="Идентификатор категории для поста",
     )
 
 

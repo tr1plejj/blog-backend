@@ -22,6 +22,11 @@ router = APIRouter(prefix="/categories", tags=["categories"])
 async def get_categories(
     category_service: Annotated[CategoryService, Depends(get_category_service)],
 ):
+    """
+    Get all categories in list format.
+
+    Role: public
+    """
     return await category_service.get_all_categories()
 
 
@@ -31,6 +36,14 @@ async def create_category(
     category_data: Annotated[CreateCategorySchema, Body()],
     category_service: Annotated[CategoryService, Depends(get_category_service)],
 ):
+    """
+    Create new category with provided category data.
+
+    Role: admin
+
+    Parameters:
+    - **category_data**: CreateCategorySchema
+    """
     try:
         category = await category_service.create_category(category_data)
         return category
@@ -43,6 +56,14 @@ async def get_posts_by_category(
     slug: Annotated[str, Path()],
     post_service: Annotated[PostService, Depends(get_post_service)],
 ):
+    """
+    Get all posts by category.
+
+    Role: public
+
+    Parameters:
+    - **slug**: category slug
+    """
     try:
         posts = await post_service.get_posts_by_category(slug)
         return posts
@@ -57,6 +78,15 @@ async def update_category_by_slug(
     category_data: Annotated[UpdateCategorySchema, Body()],
     category_service: Annotated[CategoryService, Depends(get_category_service)],
 ):
+    """
+    Update category with provided category data and category slug.
+
+    Role: admin
+
+    Parameters:
+    - **slug**: category slug in string format
+    - **category_data**: UpdateCategorySchema
+    """
     try:
         updated_category = await category_service.update_category(
             slug=slug, category_data=category_data
@@ -72,6 +102,14 @@ async def delete_category_by_slug(
     slug: Annotated[str, Path()],
     category_service: Annotated[CategoryService, Depends(get_category_service)],
 ) -> dict[str, bool]:
+    """
+    Delete category by provided category slug (also deletes all posts with that category)
+
+    Role: admin
+
+    Parameters:
+    - **slug**: category slug in string format
+    """
     try:
         await category_service.delete_category(slug)
         return {"success": True}

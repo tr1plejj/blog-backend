@@ -14,6 +14,11 @@ router = APIRouter(prefix="/users", tags=["users"])
 
 @router.get("/me", response_model=UserSchema)
 async def get_user_me(payload: Annotated[PayloadSchema, Depends(auth_any_wrapper)]):
+    """
+    Get information about current user.
+
+    Role: user/admin
+    """
     return UserSchema.model_validate(payload)
 
 
@@ -24,6 +29,15 @@ async def change_user_role(
     admin_flag: Annotated[bool, Body(embed=True)],
     user_service: Annotated[UserService, Depends(get_user_service)],
 ) -> dict[str, bool]:
+    """
+    Change user role from user to admin or from admin to user. Can't change role of yourself.
+
+    Role: admin
+
+    Parameters:
+    - **user_id**: id of user which you want to change role
+    - **admin_flag**: flag, give an admin role to user or not
+    """
     try:
         await user_service.change_user_role(payload, user_id, admin_flag)
         return {"success": True}
